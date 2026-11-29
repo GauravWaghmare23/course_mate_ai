@@ -1,0 +1,283 @@
+GENERATIVE AI AND RETRIEVAL-AUGMENTED GENERATION (RAG)
+
+1. INTRODUCTION TO GENERATIVE AI
+
+Generative Artificial Intelligence (Generative AI or GenAI) is a
+category of artificial intelligence that creates new content based on
+patterns learned from training data. It can generate text, code, images,
+audio, video, and other forms of content.
+
+Traditional AI systems often classify data, detect patterns, or make
+predictions. Generative AI systems go a step further by producing new
+outputs in response to a prompt.
+
+Examples of generative AI applications include: - Chatbots and virtual
+assistants - Text summarization and translation - Code generation and
+explanation - Image and audio generation - Document question answering -
+Content drafting and brainstorming
+
+2. LARGE LANGUAGE MODELS (LLMs)
+
+A Large Language Model (LLM) is a machine learning model trained on
+large amounts of text so that it can understand and generate human
+language. Many modern LLMs use the Transformer architecture.
+
+An LLM receives input, commonly called a prompt, and predicts a sequence
+of tokens that forms its response. A token may be a word, part of a
+word, or another unit of text.
+
+Important LLM concepts: - Prompt: The instructions or input provided to
+the model. - Context window: The amount of input and conversation the
+model can process at one time. - Token: A unit of text processed by the
+model. - Temperature: A generation setting that influences response
+variability. - Hallucination: An answer that sounds plausible but is
+unsupported or incorrect. - Fine-tuning: Additional training that adapts
+a model to a particular task or domain.
+
+3. WHAT IS RETRIEVAL-AUGMENTED GENERATION?
+
+Retrieval-Augmented Generation (RAG) is an approach that combines
+information retrieval with text generation. Before answering a question,
+a RAG system searches a collection of external documents for relevant
+information. It then provides the retrieved information to an LLM as
+context for generating an answer.
+
+RAG is useful when an application needs to answer questions using
+private, specialized, frequently updated, or domain-specific information
+that may not be present in the LLM’s original training data.
+
+A typical RAG system has two major stages: 1. Indexing: Documents are
+loaded, divided into chunks, converted into embeddings, and stored in a
+searchable index or vector database. 2. Retrieval and generation: A user
+question is converted into a search representation, relevant chunks are
+retrieved, and an LLM uses those chunks to prepare an answer.
+
+4. THE RAG PIPELINE
+
+A common RAG pipeline follows these steps:
+
+Step 1 - Collect documents: Gather source material such as PDF files,
+text files, Word documents, web pages, or database records.
+
+Step 2 - Load documents: Use document loaders to extract text and
+metadata from each source. Metadata may include a filename, page number,
+URL, or document category.
+
+Step 3 - Clean and prepare text: Remove unnecessary whitespace, repeated
+headers, broken characters, and irrelevant content where appropriate.
+
+Step 4 - Split text into chunks: Divide long documents into smaller
+pieces. Chunking helps retrieval focus on specific passages and helps
+keep the supplied context within the model’s context window. Chunks
+often overlap slightly so that information near a boundary is not lost.
+
+Step 5 - Create embeddings: An embedding model converts each text chunk
+into a numerical vector. Texts with related meanings are generally
+represented by vectors that are close together in the embedding space.
+
+Step 6 - Store vectors: Save embeddings and their associated text and
+metadata in a vector database or vector index, such as Chroma or FAISS.
+
+Step 7 - Retrieve relevant chunks: When a user asks a question, convert
+the question into an embedding and search for chunks that are
+semantically similar. A retriever may return the top-k most relevant
+chunks.
+
+Step 8 - Build the prompt: Combine the user’s question with the
+retrieved passages and instructions that tell the LLM to answer using
+the supplied context.
+
+Step 9 - Generate the answer: Send the prompt to the LLM and return its
+response to the user.
+
+Step 10 - Evaluate the result: Check whether the retrieved passages are
+relevant and whether the generated answer is accurate, supported, and
+complete.
+
+5. EMBEDDINGS AND VECTOR DATABASES
+
+An embedding is a numerical representation of text, images, or other
+data. For text retrieval, an embedding model maps a passage or query to
+a vector with many dimensions.
+
+A vector database stores vectors and supports similarity search.
+Depending on the database, it may also store the original text and
+metadata.
+
+Common vector search approaches include: - Cosine similarity: Measures
+the angle between two vectors. - Dot product: Measures the product of
+corresponding vector dimensions. - Euclidean distance: Measures
+straight-line distance between vectors.
+
+Examples of vector stores and vector databases: - FAISS: A library for
+efficient similarity search over dense vectors. - Chroma: A vector
+database commonly used in AI application prototypes. - Pinecone: A
+managed vector database service. - Weaviate: A vector database with
+search and data-management features.
+
+The choice of embedding model and vector store affects retrieval
+quality, speed, cost, and deployment complexity.
+
+6. CHUNKING STRATEGIES
+
+Chunking is the process of dividing a document into smaller text
+segments.
+
+Common strategies include: - Fixed-size chunking: Split text after a
+configured number of characters or tokens. - Recursive character
+splitting: Try preferred separators such as paragraph breaks, newlines,
+and spaces before splitting more aggressively. - Sentence-based
+chunking: Keep complete sentences together where possible. -
+Structure-aware chunking: Split according to document headings, pages,
+sections, or other structural boundaries.
+
+Chunk size and overlap should be selected according to the document type
+and retrieval task. Very small chunks may lose context. Very large
+chunks may contain irrelevant information and make retrieval less
+precise.
+
+7. RETRIEVAL METHODS
+
+Dense retrieval uses embeddings to find passages with similar semantic
+meaning. It can find relevant passages even when the query and document
+use different words.
+
+Sparse retrieval uses term-based methods such as BM25. It is often
+useful when exact keywords, names, identifiers, or technical terms
+matter.
+
+Hybrid retrieval combines dense and sparse search. It can improve
+coverage because it uses both semantic similarity and keyword matching.
+
+A reranker is an additional model or algorithm that reorders retrieved
+passages according to their relevance to the query. A common
+architecture first retrieves a larger candidate set and then reranks it
+to select the best passages for the LLM.
+
+8. LANGCHAIN IN A RAG APPLICATION
+
+LangChain is a framework for building applications that use language
+models. It provides integrations and abstractions for models, prompts,
+document loaders, text splitters, retrievers, vector stores, and output
+processing.
+
+Common LangChain building blocks include: - Document: Holds text content
+and associated metadata. - Document loader: Reads content from a
+source. - Text splitter: Divides documents into chunks. - Embeddings:
+Converts text into vectors. - Vector store: Stores vectors and supports
+similarity search. - Retriever: Finds relevant documents for a query. -
+Chat model: Calls a conversational language model. - Prompt template:
+Creates a structured prompt from variables. - Output parser: Converts
+model output into a desired format.
+
+LangChain integrations are often installed as separate Python packages.
+For example, Google Gemini model support is provided by the
+langchain-google-genai integration.
+
+9. GOOGLE GEMINI AND GROQ
+
+Google Gemini is a family of generative AI models that can be accessed
+through Google’s developer services and supported SDK integrations. In a
+LangChain application, ChatGoogleGenerativeAI can be used to call a
+Gemini chat model.
+
+Groq provides an API for running supported language models on its
+inference platform. LangChain applications can connect to Groq through
+the langchain-groq integration.
+
+The model provider, model identifier, API limits, pricing, and
+availability should be checked in the provider’s current documentation.
+Model identifiers and availability can change over time.
+
+10. WHY USE RAG?
+
+RAG offers several benefits: - It can use information from an
+application’s own documents. - Documents can be updated without
+retraining the language model. - Retrieved passages can provide evidence
+for generated answers. - It can reduce reliance on information stored
+only in model parameters. - It can support domain-specific
+question-answering applications.
+
+RAG does not guarantee correctness. The system can still fail if the
+source documents are poor, retrieval misses the relevant passage, or the
+LLM misinterprets the retrieved context.
+
+11. LIMITATIONS AND CHALLENGES
+
+Common RAG challenges include: - Poor document extraction, especially
+from scanned PDFs. - Incorrect or inconsistent chunk boundaries. -
+Embedding models that do not represent the domain well. - Retrieval of
+irrelevant or incomplete passages. - Large prompts that increase latency
+and cost. - Conflicting or outdated source documents. - Hallucinations
+or unsupported claims in generated answers. - Access-control and
+data-privacy requirements.
+
+A RAG system should preserve source metadata and, where possible, show
+users which documents or passages support an answer. Sensitive documents
+should be protected with appropriate authentication and authorization.
+
+12. EVALUATING A RAG SYSTEM
+
+RAG evaluation should examine both retrieval and generation.
+
+Retrieval evaluation asks: - Did the system retrieve the correct source
+passages? - Are the retrieved passages relevant to the question? - Did
+the retriever miss important evidence?
+
+Generation evaluation asks: - Is the answer factually supported by the
+retrieved context? - Does it answer the user’s question? - Does it avoid
+unsupported statements? - Is the answer clear and complete?
+
+Useful evaluation concepts include context precision, context recall,
+faithfulness, and answer relevancy. A framework such as Ragas can help
+evaluate RAG pipelines, but automated scores should be combined with
+representative human review.
+
+13. SIMPLE RAG EXAMPLE
+
+Imagine a company stores employee policy documents in a vector database.
+An employee asks: “How many days of annual leave are available?”
+
+The RAG application: 1. Converts the question into an embedding. 2.
+Searches the policy-document vectors. 3. Retrieves the passages
+discussing annual leave. 4. Adds those passages to a prompt. 5. Sends
+the prompt to an LLM. 6. Returns an answer based on the retrieved policy
+text.
+
+If the policy says that eligible employees receive a specified number of
+annual leave days, the answer should report that number and identify the
+supporting policy source. If no relevant policy passage is found, the
+system should say that it cannot find the answer rather than inventing a
+policy.
+
+14. BEST PRACTICES
+
+-   Use reliable and current source documents.
+-   Preserve useful metadata such as filenames and page numbers.
+-   Choose chunk sizes based on the structure of the source material.
+-   Test multiple embedding models on representative questions.
+-   Consider hybrid search for exact terms and semantic queries.
+-   Use reranking when initial retrieval returns too much irrelevant
+    content.
+-   Instruct the LLM to say when the context does not contain the
+    answer.
+-   Display citations or source references when possible.
+-   Protect API keys with environment variables.
+-   Keep secrets out of source control.
+-   Evaluate retrieval and answer quality before deployment.
+-   Monitor latency, token usage, errors, and user feedback.
+
+15. GLOSSARY
+
+GenAI: Artificial intelligence that generates new content. LLM: A large
+language model trained to process and generate language. RAG:
+Retrieval-Augmented Generation, which combines retrieval with
+generation. Prompt: Instructions or input sent to a model. Token: A unit
+of text processed by a language model. Embedding: A numerical vector
+representing data such as text. Vector store: A system that stores
+vectors and supports similarity search. Chunk: A smaller segment of a
+larger document. Retriever: A component that searches for relevant
+documents or chunks. Reranker: A component that reorders retrieved
+results by relevance. Hallucination: A plausible-sounding but
+unsupported or incorrect model output. Metadata: Additional information
+describing a document or text chunk.
