@@ -1,0 +1,13 @@
+Generative Artificial Intelligence (Generative AI or GenAI) is a
+category of artificial intelligence that creates new content based on
+patterns learned from training data. It can generate text, code, images,
+audio, video, and other forms of content.
+
+Traditional AI systems often classify data, detect patterns, or make
+predictions. Generative AI systems go a step further by producing new
+outputs in response to a prompt.
+
+Examples of generative AI applications include: - Chatbots and virtual
+assistants - Text summarization and translation - Code generation and
+explanation - Image and audio generation - Document question answering -
+Content drafting and brainstorming
