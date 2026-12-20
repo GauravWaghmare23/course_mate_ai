@@ -34,7 +34,8 @@ query = "What is Embeddings"
 
 results = vector_stores.similarity_search(query,k=5)
 
-for i,result in enumerate(results):
-    print(f"\nResult {i + 1}")
-    print("Metadata:", result.metadata)
-    print("Content:", result.page_content)
+# for i,result in enumerate(results):
+#     print(f"\nResult {i + 1}")
+#     print("Metadata:", result.metadata)
+#     print("Content:", result.page_content)
+
